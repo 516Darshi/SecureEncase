@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.0.0/crypto-js.min.js"></script>
+  <title>Email Encryption</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-image: url('cs.png'); /* Replace 'your-image-url.jpg' with the URL or relative path to your image */
+      background-size: cover; /* This ensures that the image covers the entire background */
+      background-position: center; /* This centers the image */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      max-width: 500px;
+      background-color: #eff5ff; /* Light blue background color */
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease;
+      margin-left: -500px;
+    }
+    .container:hover {
+      transform: translateY(-5px);
+    }
+    
+    h1 {
+      color: #000;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    label {
+      display: block;
+      margin-bottom: 10px;
+      color: #000;
+    }
+    input[type="text"],
+    textarea {
+      width: calc(100% - 20px);
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+      transition: border-color 0.3s ease;
+    }
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: #007bff;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #encryptedEmail,
+    #encryptedMessage {
+      margin-top: 20px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Email Encryption</h1>
+
+    <label for="email"><b>Email:</b></label>
+    <input type="text" id="email" placeholder="Enter your email">
+
+    <label for="message"><b>Message:</b></label>
+    <textarea id="message" placeholder="Enter your message"></textarea>
+
+    <button onclick="encrypt()">Encrypt</button>
+
+    <h2>Encrypted Message:</h2>
+    <p id="encryptedEmail"></p>
+    <p id="encryptedMessage"></p>
+  </div>
+
+  <script>
+    function encrypt() {
+      const email = document.getElementById("email").value;
+      const message = document.getElementById("message").value;
+      
+      const secretKey = prompt("Enter encryption key:");
+
+      if (secretKey) {
+        const encryptedEmail = CryptoJS.AES.encrypt(email, secretKey).toString();
+        const encryptedMessage = CryptoJS.AES.encrypt(message, secretKey).toString();
+
+        document.getElementById("encryptedEmail").innerText = `Encrypted Email: ${encryptedEmail}`;
+        document.getElementById("encryptedMessage").innerText = `Encrypted Message: ${encryptedMessage}`;
+        const recipientEmail = "recipient@example.com";
+        const url = `mailto:${recipientEmail}?subject=Encrypted%20Message&body=${encryptedMessage}`;
+        window.location.href = url;   
+
+      } else {
+        alert("Encryption key is required.");
+      }
+    }
+  </script>
+</body>
+</html>

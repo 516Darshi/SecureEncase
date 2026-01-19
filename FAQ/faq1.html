@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="author" content="CodeHim">
+      <title> Frontend Mentor: FAQ Accordion Card Example </title>
+      <style>
+        a {
+      
+  border: none;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  width: 170px;
+        }
+        
+        a {
+          text-decoration: none;
+          display: inline-block;
+          padding: 8px 8px;
+        }
+        
+        a:hover {
+          background-image: linear-gradient(20deg,rgb(186, 49, 190),yellow);
+          color: black;
+        
+        }
+        
+        .previous {
+          background-color: #f1f1f1;
+          color: black;
+          width: 30px; /* Adjusted width for smaller buttons */
+          height: 40px
+        }
+        
+        .next {
+          background-color: #e3eaea;
+          color: rgb(22, 20, 20);
+          width: 30px; /* Adjusted width for smaller buttons */
+          height: 40px;
+        }
+        
+        .round {
+          border-radius: 50%;
+          justify-content: left;
+          display: space-between;
+        }
+        .main
+        {
+          
+            background: #26541f;
+            justify-content: left;
+        
+         
+        }
+        </style>
+      <!-- Style CSS -->
+      <link rel="stylesheet" href="./css/st.css">
+      <!-- Demo CSS (No need to include it into your project) -->
+      <link rel="stylesheet" href="./css/demo.css">
+      <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css'>
+   </head>
+   <body>
+      <header class="cd__intro">
+        
+         <div class="cd__action">
+            <a href="https://www.codehim.com/html5-css3/faq-page-design-in-html-with-source-code" class="cd__btn back"></a>
+         </div>
+      </header>
+      
+      <!--$%adsense%$-->
+      <main class="cd__main">
+         <!-- Start DEMO HTML (Use the following code into your project)-->
+         <a  href="index.html" class="previous round ">&#8249;</a>
+         <main>
+  <section class="card">
+    <!-- cube img -->
+    <div class="card__img">
+      <!-- desktop -->
+      <img class="card__img-desktop" src="https://raw.githubusercontent.com/MizAndhre/FAQ-accordion-card/2ff2a02d093554f14d0390a409e825669313a16e/images/illustration-woman-online-desktop.svg" alt="Woman online desktop" />
+    </div>
+  <!-- Text -->
+    <div class="card__text">
+      <h1>FAQ</h1>
+      <div class="accordion">
+        <!-- item 1 -->
+        <div class="accordion__item">
+          <button class="accordion__title">
+            What is SecureEncase?
+          </button>
+          <div class="accordion__collapse collapse">
+            <div class="accordion__text">
+              <p> SecureEncase is a professional website that offers file
+                encryption, digital signatures, image protection, and
+                email encryption/decryption services.</p>
+            </div>
+          </div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__title">
+            How can I get started with SecureEncase?
+          </button>
+
+          <div class="accordion__collapse collapse">
+            <div class="accordion__text">
+              <p> Getting started with SecureEncase is easy - simply sign up
+                for an account, choose the services you need, and start
+                securing your files and communications.</p>
+            </div>
+          </div>
+          </div>
+        <!-- item 3-->
+        <div class="accordion__item">
+          <button class="accordion__title">
+            How does SecureEncase ensure data security?
+          </button>
+
+          <div class="accordion__collapse collapse">
+            <div class="accordion__text">
+              SecureEncase uses advanced encryption algorithms and
+              secure protocols to protect your data from unauthorized
+              access or breaches.
+            </div>
+          </div>
+        </div>
+        <!-- item 4 -->
+        <div class="accordion__item">
+          <button class="accordion__title">
+            Can I trust SecureEncase with sensitive information?
+          </button>
+
+          <div class="accordion__collapse collapse">
+            <div class="accordion__text">
+              Yes, SecureEncase prioritizes data privacy and
+              confidentiality, ensuring that your sensitive information
+              is securely encrypted and protected.
+            </div>
+          </div>
+        </div>
+        <!-- item 5 -->
+        <div class="accordion__item">
+          <button class="accordion__title">
+            Is SecureEncase suitable for personal use?
+          </button>
+
+          <div class="accordion__collapse collapse">
+            <div class="accordion__text">
+              SecureEncase caters to both personal and professional
+              users, offering secure encryption solutions for various
+              needs.
+            </div>
+          </div>
+        </div>
+        <!-- item 6 -->
+        <div class="accordion__item">
+          <button class="accordion__title">
+            Do you provide additional support?
+          </button>
+          <div class="accordion__collapse collapse">
+            <div class="accordion__text">
+              Chat and email support is available 24/7. Phone lines are open
+              during normal business hours.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+      </main>
+      <!-- Script JS -->
+      <script src="./js/script.js"></script>
+      <!--$%analytics%$-->
+   </body>
+</html>

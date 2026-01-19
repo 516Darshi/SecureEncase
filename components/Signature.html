@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Signature</title>
+  <style>
+
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background-image: url('cs1.png'); /* Replace 'your-image-url.jpg' with the URL or relative path to your image */
+      background-size: cover; /* This ensures that the image covers the entire background */
+      background-position: center; /* This centers the image */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      width: 50%;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .container:hover {
+      transform: translateY(-5px);
+    }
+
+    h1 {
+      color: #000000;
+      font-size: 2.5rem;
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    textarea {
+      width: 80%;
+      padding: 10px;
+      margin-top: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 0 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #333;
+    }
+
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Digital Signature</h1>
+    <label for="message"><b>Signature:</b></label>
+    <textarea id="message" rows="8" cols="60"></textarea>
+    <br>
+    <button onclick="signMessage()">Encrypt Signature</button>
+    <button onclick="verifySignature()">Verify Signature</button>
+    <br>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    async function signMessage() {
+      const message = document.getElementById('message').value;
+
+      if (!message) {
+        alert('Please enter a message to sign.');
+        return;
+      }
+
+      // Simulate server-side signature using a library like crypto.subtle
+      const signature = await simulateServerSigning(message);
+
+      // Display the result
+      document.getElementById('result').innerHTML = `Message: ${message}<br>Signature: ${signature}`;
+    }
+
+    async function verifySignature() {
+      const message = document.getElementById('message').value;
+      const signature = prompt('Enter the signature to verify:');
+
+      if (!message || !signature) {
+        alert('Please enter signature to verify!');
+        return;
+      }
+
+      // Simulate server-side verification using a library like crypto.subtle
+      const isValid = await simulateServerVerification(message, signature);
+
+      // Display the result
+      document.getElementById('result').innerHTML = `Verification Result: ${isValid ? 'Valid' : 'Invalid'}`;
+    }
+
+    async function simulateServerSigning(message) {
+      // Simulate server-side signing using a library like crypto.subtle
+      // In a real-world scenario, this should be done on the server side
+      // using secure cryptographic operations.
+      // Here, we'll use a simple hash as a simulated signature.
+      const encoder = new TextEncoder();
+      const data = encoder.encode(message);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      const signature = hashArray.map(byte => byte.toString(16).padStart(2, '0')).join('');
+      return signature;
+    }
+
+    async function simulateServerVerification(message, signature) {
+      // Simulate server-side verification using a library like crypto.subtle
+      // In a real-world scenario, this should be done on the server side
+      // using secure cryptographic operations.
+      // Here, we'll use a simple hash comparison as a simulated verification.
+      const expectedSignature = await simulateServerSigning(message);
+      return signature === expectedSignature;
+    }
+  </script>
+</body>
+</html>

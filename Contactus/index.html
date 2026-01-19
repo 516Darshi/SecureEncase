@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrapper centered">
+    <article class="letter">
+      <div class="side">
+        <h1>Contact us</h1>
+        <p>
+          <textarea id="message" placeholder="Your message"></textarea>
+        </p>
+      </div>
+      <div class="side">
+        <p>
+          <input id="name" type="text" placeholder="Your name">
+        </p>
+        <p>
+          <input id="email" type="email" placeholder="Your email">
+        </p>
+        <p>
+          <button id="sendLetter">Send</button>
+        </p>
+      </div>
+    </article>
+    <div class="envelope front"></div>
+    <div class="envelope back"></div>
+  </div>
+  <p class="result-message centered">Thank you for your message</p>
+  <script src="contact.js"></script>
+  <script>
+    document.getElementById('sendLetter').addEventListener('click', function()
+     {
+      var name = document.getElementById('name').value.trim();
+      var email = document.getElementById('email').value.trim();
+      var message = document.getElementById('message').value.trim();
+
+      if (name && email && message) {
+        var mailtoLink = "mailto:deepikasharma44013@gmail.com" +
+        "?subject=Message from " + encodeURIComponent(email) +
+        "&body=" + encodeURIComponent(message + "\n\nSent by: " + name + "");
+
+// Open the mailto link in a new window or tab
+          window.open(mailtoLink);
+          window.close(mailtoLink );
+
+      } else
+       {
+        alert("Please fill in all fields before sending the message.");
+      }
+    });
+    
+  </script>
+</body>
+</html>

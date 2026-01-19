@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap');
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+body{
+  display: flex;
+  align-items: last center;
+  justify-content: left;
+  min-height: 100vh;
+  background: #FFD700;
+}
+.wrapper {
+  flex: 2; /* Takes up 100% of the width */
+  background: #FFD700; 
+  overflow: hidden; /* Hide overflow content */
+  height: 100%;
+}
+.get-started {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 40%; /* Take up half of the viewport width */
+  background-image: linear-gradient(20deg,pink,rgb(58,55,55)); /* Light blue background color */
+  overflow: hidden; /* Hide overflow content */
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh; /* Ensure the "get started" section takes up the entire viewport height */
+}
+.wrapper .dynamic-txts{
+  margin-left: 10px;
+  height: 90px;
+  line-height: 90px;
+  overflow: hidden;
+}
+.dynamic-txts li{
+  list-style: none;
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 500;
+  position: relative;
+  top: 0;
+  animation: slide 12s steps(4) infinite;
+}
+@keyframes slide {
+  100%{
+    top: -360px;
+  }
+}
+.dynamic-txts li span{
+  position: relative;
+  margin: 5px 0;
+  line-height: 90px;
+}
+.dynamic-txts li span::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0%;
+  height: 100%;
+  width: 100%;
+  background: #7fbfbf;
+  border-left: 2px solid #ffffff;
+  animation: typing 3s steps(10) infinite;
+}
+@keyframes typing {
+  40%, 60%{
+    left: calc(100% + 30px);
+  }
+  100%{
+    left: 0;
+  }
+}
+.buttons {
+  margin-top: 20px; /* Add margin to separate the buttons from the text */
+}
+
+.buttons button {
+  margin: 5px;
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  background-color: #7fbfbf; /* Blue background color */
+  color: #fff; /* White text color */
+  cursor: pointer;
+}
+
+.buttons button:hover {
+  background-color: #203145; /* Darker blue on hover */
+}

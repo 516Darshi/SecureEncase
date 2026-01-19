@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<!-- Created By CodingNepal - www.codingnepalweb.com -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Multiple Texts Typing Animation | CodingNepal</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      display: flex;
+      align-items: last center;
+      justify-content: left;
+      min-height: 100vh;
+      background: #6fa6ee;
+    }
+
+    .wrapper {
+      flex: 2; /* Takes up 100% of the width */
+      background: #6fa6ee; 
+      overflow: hidden; /* Hide overflow content */
+      height: 100%;
+    }
+
+    .get-started {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 40%; /* Take up half of the viewport width */
+      background: #a1c9f5; /* Light blue background color */
+      overflow: hidden; /* Hide overflow content */
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh; /* Ensure the "get started" section takes up the entire viewport height */
+    }
+
+    .wrapper .dynamic-txts {
+      margin-left: 10px;
+      height: 90px;
+      line-height: 90px;
+      overflow: hidden;
+    }
+
+    .dynamic-txts li {
+      list-style: none;
+      color: #000000;
+      font-size: 30px;
+      font-weight: 500;
+      position: relative;
+      top: 0;
+      animation: slide 12s steps(4) infinite;
+    }
+
+    @keyframes slide {
+      100%{
+        top: -360px;
+      }
+    }
+
+    .dynamic-txts li span {
+      position: relative;
+      margin: 5px 0;
+      line-height: 90px;
+    }
+
+    .dynamic-txts li span::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0%;
+      height: 100%;
+      width: 100%;
+      background: #6fa6ee;
+      border-left: 2px solid #000000;
+      animation: typing 3s steps(10) infinite;
+    }
+
+    @keyframes typing {
+      40%, 60% {
+        left: calc(100% + 30px);
+      }
+      100% {
+        left: 0;
+      }
+    }
+
+    .buttons {
+      margin-top: 20px; /* Add margin to separate the buttons from the text */
+    }
+
+    .buttons button {
+      margin: 5px;
+      padding: 10px 20px;
+      font-size: 20px;
+      border: none;
+      border-radius: 5px;
+      background-color: #6fa6ee; /* Blue background color */
+      color: #000; /* black text color */
+      cursor: pointer;
+    }
+
+    .buttons button:hover {
+      background-color: #3c8cf5; /* Darker blue on hover */
+    }
+
+    .logo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      padding: 10px;
+      z-index: 1000;
+      font-size: 30px;
+      font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+       /* Ensures the logo stays above other content */
+       /* Optional background color for logo container */
+    }
+    
+    .logo img {
+      height: 150px; /* Adjust the height of your logo */
+      width: auto; /* Maintain aspect ratio */
+    }
+    
+  </style>
+</head>
+<body>
+  <div class="logo">
+    <img src="1.png" alt="Logo"> <b>SecureEncase</b>
+  </div>
+  <div class="wrapper">
+    <ul class="dynamic-txts">
+      <li><span>Where Security Meets Simplicity</span></li>
+      <li><span>Protect, Encrypt and Trust</span></li>
+      <li><span>Lock It Up with SecureEncase</span></li>
+      <li><span>Enhance your Security with Us</span></li>
+    </ul>
+  </div>
+  <div class="get-started">
+    <h1>Get Started</h1>
+
+    
+   <div class="buttons">
+      <button onclick="redirectToFile()"><b>Register</b></button>
+    </div>
+  </div>
+
+
+  <script>
+    function redirectToFile() {
+      window.location.href = 'registration.php';
+  }
+  </script>
+</body>
+</html>

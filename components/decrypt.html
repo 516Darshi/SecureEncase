@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.0.0/crypto-js.min.js"></script>
+  <title>Email Decryption</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-image: url('cs.png'); /* Replace 'your-image-url.jpg' with the URL or relative path to your image */
+      background-size: cover; /* This ensures that the image covers the entire background */
+      background-position: center; /* This centers the image */
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background-color: #fff;
+      max-width: 300px;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      margin-left: -500px;
+    }
+    .container:hover {
+      transform: translateY(-5px);
+    }
+    h1 {
+      color: #000;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    p {
+      color: #000;
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      margin-bottom: 5px;
+      color: #000;
+    }
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #decryptedMessage {
+      margin-top: 20px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Email Decryption</h1>
+
+    <p>Copy and paste the encrypted email and message from the sender:</p>
+    
+    <label for="encryptedEmail"><b>Encrypted Email:</b></label>
+    <textarea id="encryptedEmail" placeholder="Paste encrypted email"></textarea>
+
+    <label for="encryptedMessage"><b>Encrypted Message:</b></label>
+    <textarea id="encryptedMessage" placeholder="Paste encrypted message"></textarea>
+
+    <button onclick="decrypt()">Decrypt</button>
+
+    <h2>Decrypted Message:</h2>
+    <p id="decryptedMessage"></p>
+  </div>
+
+  <script>
+    function decrypt() {
+      const encryptedEmail = document.getElementById("encryptedEmail").value;
+      const encryptedMessage = document.getElementById("encryptedMessage").value;
+      
+      const secretKey = prompt("Enter decryption key:");
+
+      if (secretKey) {
+        const decryptedEmail = CryptoJS.AES.decrypt(encryptedEmail, secretKey).toString(CryptoJS.enc.Utf8);
+        const decryptedMessage = CryptoJS.AES.decrypt(encryptedMessage, secretKey).toString(CryptoJS.enc.Utf8);
+
+        document.getElementById("decryptedMessage").innerText = `
+          Decrypted Email: ${decryptedEmail}
+          Decrypted Message: ${decryptedMessage}
+        `;
+      } else {
+        alert("Decryption key is required.");
+      }
+    }
+  </script>
+</body>
+</html>
